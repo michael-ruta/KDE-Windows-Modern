@@ -1,0 +1,26 @@
+# Refuses a pull request that holds something that looks like a key, token, or password (the owner, 2026-12-16).
+# Scans the files git tracks with Betterleaks 1.10.1 (github.com/betterleaks/betterleaks, MIT), pinned by sha256, and
+# shows only the kind, file, and line of a find, never its value. A find that is not a key: put "betterleaks:allow"
+# in a comment on that line, or its fingerprint in .betterleaksignore.
+name: key scan
+on:
+  pull_request:
+concurrency:
+  group: key-scan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: No key, token, or password in the tracked files
+        run: |
+          set -euo pipefail
+          v=1.10.1; sha=c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/bl.tar.gz" "https://github.com/betterleaks/betterleaks/releases/download/v$v/betterleaks_${v}_linux_x64.tar.gz"
+          echo "$sha  $RUNNER_TEMP/bl.tar.gz" | sha256sum -c --quiet -
+          mkdir "$RUNNER_TEMP/bl"; tar -xzf "$RUNNER_TEMP/bl.tar.gz" -C "$RUNNER_TEMP/bl"
+          git ls-files -z | xargs -0 "$RUNNER_TEMP/bl/betterleaks" dir --redact=100 --no-banner --no-color --verbose
