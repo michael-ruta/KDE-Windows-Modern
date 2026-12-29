@@ -1,0 +1,7 @@
+# Not keys: code that reads the password box (betterleaks generic-password), checked 2026-12-10 and 2026-12-28.
+plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:generic-password:317
+plasma/look-and-feel/org.kde.windowsmodern.dark/contents/lockscreen/Login.qml:generic-password:92
+plasma/look-and-feel/org.kde.windowsmodern.dark/contents/lockscreen/Login.qml:generic-password:299
+plasma/look-and-feel/org.kde.windowsmodern.dark/contents/lockscreen/Login.qml:generic-password:303
+plasma/shells/org.kde.windowsmodern.lockscreen/contents/lockscreen/MainBlock.qml:generic-password:26
+plasma/shells/org.kde.windowsmodern.lockscreen/contents/lockscreen/MainBlock.qml:generic-password:47
